@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watcher - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="logo" style="margin-bottom: 30px;">WATCHER<span>.</span></div>
+            <div class="sidebar-item active"><i class="fas fa-home"></i> Dashboard</div>
+            <div class="sidebar-item"><i class="fas fa-film"></i> Movies</div>
+            <a href="index.html" style="text-decoration:none;">
+                <div class="sidebar-item"><i class="fas fa-arrow-left"></i> Back to Site</div>
+            </a>
+        </div>
+
+        <div class="dash-content">
+            <h2>Dashboard Overview</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>12,405</h3>
+                    <p>Active Subscribers</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="total-movies-count">0</h3>
+                    <p>Total Movies</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Movie Database</h3>
+                    <button class="btn btn-primary" onclick="openModal()">+ Add Movie</button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cover & Title</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-movie-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Add New Movie</h3>
+            
+            <input type="hidden" id="edit-id">
+
+            <div class="form-group">
+                <label>Movie Title</label>
+                <input type="text" id="new-title" placeholder="e.g. Inception">
+            </div>
+            <div class="form-group">
+                <label>Image URL (Poster)</label>
+                <input type="text" id="new-img" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>Video URL (YouTube Embed Link)</label>
+                <input type="text" id="new-video" placeholder="https://www.youtube.com/embed/...">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" id="new-cat" placeholder="Action">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveMovie()">Save Changes</button>
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

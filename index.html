@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watcher - Stream Everything</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="home-page">
+
+    <nav class="navbar" id="main-nav">
+        <div class="logo">WATCHER<span>.</span></div>
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+            ☰ Menu
+        </button>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="movies.html">Movies</a>
+            <!-- <a href="#">Series</a>
+            <a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a> -->
+        </div>
+        <div class="nav-actions">
+            <span class="user-greeting" id="user-email-display"></span>
+            <button id="subscribe-btn" class="btn btn-orange" onclick="payWithPaystack()">Subscribe ₦5,000</button>
+            <button class="btn btn-icon" onclick="signOut()">Log Out<i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="video-background">
+            <div class="vignette-overlay"></div>
+            <video autoplay muted loop playsinline
+                poster="https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg">
+                <source
+                    src="https://player.vimeo.com/external/371836699.sd.mp4?s=d017cc2e18b871217e29680373e9702287f3b8e2&profile_id=164&oauth2_token_id=57447761"
+                    type="video/mp4">
+            </video>
+        </div>
+
+        <div class="hero-content">
+            <div class="badges fade-in-up">
+                <span class="badge badge-red">#1 in Nigeria</span>
+                <span class="badge">4K HDR</span>
+                <span class="badge">Dolby Atmos</span>
+            </div>
+
+            <h1 class="fade-in-up delay-1">Avatar: The Way of Water</h1>
+
+            <p class="hero-desc fade-in-up delay-2">
+                Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. Once a familiar threat
+                returns to finish what was previously started, Jake must work with Neytiri and the army of the Na'vi
+                race.
+            </p>
+
+            <div class="hero-buttons fade-in-up delay-3">
+                <button class="btn btn-white"
+                    onclick="window.location.href='https://fastidious-kataifi-c53eb6.netlify.app/watch.html?id=2'"><i
+                        class="fas fa-play"></i> Play Now</button>
+                <!-- <button class="btn btn-glass"><i class="fas fa-info-circle"></i> More Info</button> -->
+            </div>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+
+        <div class="category-row">
+            <div class="row-header">
+                <div class="category-title">Trending Now</div>
+                <div class="view-all"
+                    onclick="window.location.href='https://fastidious-kataifi-c53eb6.netlify.app/movies'">View All <i
+                        class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="movie-scroller" id="trending-container">
+                <div class="loading-skeleton"></div>
+                <div class="loading-skeleton"></div>
+                <div class="loading-skeleton"></div>
+            </div>
+        </div>
+
+        <div class="category-row">
+            <div class="row-header">
+                <div class="category-title">New Releases</div>
+            </div>
+            <div class="movie-scroller" id="new-container">
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        // Navbar transparency effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

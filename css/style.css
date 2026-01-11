@@ -1,0 +1,749 @@
+:root {
+    --bg-dark: #0b0c0f;
+    --bg-card: #1c1f26;
+    --accent-blue: #3b82f6;
+    --orange: #f97316;
+    --text-white: #ffffff;
+    --text-gray: #9ca3af;
+    --glass-nav: rgba(11, 12, 15, 0.85);
+    --nav-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+    /* Default padding for pages like Movies/Watch so nav doesn't hide text */
+    padding-top: 80px;
+}
+
+/* Home Page Specific Reset (Hero handles its own spacing) */
+body.home-page {
+    padding-top: 0;
+}
+
+body.admin-body {
+    padding-top: 0;
+    overflow: hidden;
+}
+
+/* Admin has its own layout */
+
+/* --- NAVIGATION --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    background: var(--glass-nav);
+    /* Default to dark for non-home pages */
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* On Home Page, start transparent */
+body.home-page .navbar {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+    backdrop-filter: none;
+    border-bottom: none;
+}
+
+/* When scrolled on Home Page, become glass */
+body.home-page .navbar.scrolled {
+    background: var(--glass-nav);
+    backdrop-filter: blur(15px);
+    padding: 15px 4%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent-blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    font-weight: 700;
+}
+
+.admin-link {
+    color: var(--orange) !important;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* UTILITIES */
+.hidden {
+    display: none !important;
+}
+
+.btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-white {
+    background: white;
+    color: black;
+}
+
+.btn-white:hover {
+    background: #e6e6e6;
+    transform: scale(1.05);
+}
+
+.btn-glass {
+    background: rgba(109, 109, 110, 0.7);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.btn-glass:hover {
+    background: rgba(109, 109, 110, 0.9);
+}
+
+.btn-orange {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-primary {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.btn-icon {
+    background: transparent;
+    color: white;
+    font-size: 1.2rem;
+    padding: 10px;
+}
+
+.btn-icon:hover {
+    color: var(--orange);
+}
+
+/* --- HOME PAGE HERO --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+    margin-bottom: -100px;
+}
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vignette-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, var(--bg-dark) 140%),
+        linear-gradient(to bottom, transparent 50%, var(--bg-dark) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 10;
+    margin-top: 50px;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e5e5e5;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+/* --- SHARED MOVIE CARDS --- */
+.content-wrapper {
+    position: relative;
+    z-index: 20;
+    padding-bottom: 50px;
+}
+
+.category-row {
+    padding: 0 4%;
+    margin-bottom: 40px;
+}
+
+.row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 15px;
+}
+
+.category-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.movie-scroller {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+    mask-image: linear-gradient(to right, black 95%, transparent 100%);
+}
+
+.movie-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.movie-card {
+    min-width: 220px;
+    height: 330px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: #1c1f26;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.movie-card .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, black 10%, transparent);
+    opacity: 0;
+    transition: 0.3s;
+    transform: translateY(20px);
+}
+
+.movie-card:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- SEARCH PAGE (Restored) --- */
+.search-section {
+    padding: 20px 4%;
+    margin-top: 20px;
+}
+
+.search-container {
+    background: var(--bg-card);
+    padding: 15px 25px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    font-size: 1rem;
+    outline: none;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    padding-bottom: 50px;
+}
+
+.movies-grid .movie-card {
+    min-width: auto;
+    width: 100%;
+}
+
+/* --- WATCH PAGE (Restored) --- */
+.player-container {
+    padding: 20px 4%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 aspect ratio */
+    height: 0;
+    background: black;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- ADMIN DASHBOARD (Restored) --- */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    padding-top: 80px;
+}
+
+.sidebar {
+    width: var(--nav-width);
+    background: var(--bg-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-item {
+    padding: 12px;
+    color: var(--text-gray);
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.dash-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-card h3 {
+    font-size: 2.2rem;
+    color: var(--orange);
+    margin-bottom: 5px;
+}
+
+.table-container {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: var(--text-gray);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.movie-thumb {
+    width: 40px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 15px;
+    vertical-align: middle;
+}
+
+.action-icon {
+    cursor: pointer;
+    color: var(--text-gray);
+    transition: 0.2s;
+}
+
+.action-icon:hover {
+    color: var(--orange);
+    transform: scale(1.2);
+}
+
+/* --- MODAL --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    width: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background: #121418;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--accent-blue);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* ANIMATIONS */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+.delay-3 {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.badges {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-red {
+    background: #E50914;
+    color: white;
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION OVERRIDES
+   Target: Tablets and Mobile Phones (approx < 768px)
+   ========================================= */
+
+@media only screen and (max-width: 768px) {
+
+    /* --- 1. Global Layout Resets --- */
+    body, html {
+        overflow-x: hidden; /* Prevents side-scrolling if an element is too wide */
+        width: 100%;
+    }
+
+    /* Force all containers to fit within the screen */
+    .container, .wrapper, .main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 15px;
+        padding-right: 15px;
+        box-sizing: border-box; /* Includes padding in width calculation */
+    }
+
+    /* --- 2. Flexbox & Grid Stacking --- */
+    /* This forces side-by-side elements (like columns) to stack vertically */
+    .row, .flex-container, .grid-container {
+        display: flex;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+
+    /* Reset widths for stacked columns */
+    .col, .column, .sidebar, .content {
+        width: 100% !important;
+        margin: 0 0 20px 0; /* Add space between stacked items */
+        position: static; /* Disable absolute positioning if it breaks flow */
+    }
+
+    /* --- 3. Images & Media --- */
+    /* Prevents large images from breaking the layout */
+    img, video, iframe, svg {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+        margin: 0 auto; /* Centers images */
+    }
+
+    /* --- 4. Navigation (Simple Stack Fix) --- */
+    nav, .navbar, .header {
+        height: auto !important;
+        padding: 10px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links, .menu-items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 0;
+    }
+
+    .nav-links li, .menu-items a {
+        margin: 10px 0;
+        display: block;
+        width: 100%;
+    }
+
+    /* --- 5. Typography Scaling --- */
+    h1 { font-size: 28px !important; line-height: 1.2; }
+    h2 { font-size: 24px !important; }
+    h3 { font-size: 20px !important; }
+    p, li { font-size: 16px !important; line-height: 1.5; }
+
+    /* --- 6. Interaction & Payments Prep --- */
+    /* Critical for upcoming payment forms: prevents iOS zoom on focus */
+    input[type="text"], 
+    input[type="email"], 
+    input[type="number"], 
+    input[type="password"], 
+    select, 
+    textarea {
+        font-size: 16px !important; 
+        width: 100% !important;
+        box-sizing: border-box;
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+
+    /* Ensure buttons are large enough for thumbs (44px standard) */
+    button, .btn, input[type="submit"] {
+        width: 100% !important; /* Full width buttons are better on mobile */
+        min-height: 48px;
+        font-size: 18px;
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    /* --- 7. Tables (Horizontal Scroll) --- */
+    /* Tables will break layouts unless wrapped in a scroll container */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+    }
+}
+
+/* --- MOBILE NAVIGATION FIX --- */
+
+/* 1. Hide the hamburger button on Desktop by default */
+.mobile-menu-toggle {
+    display: none; 
+}
+
+/* 2. Mobile Specific Styles */
+@media only screen and (max-width: 768px) {
+    
+    /* Make the header row keep the logo and button side-by-side */
+    nav, .navbar, .header {
+        flex-direction: row !important; /* Keep logo and button in a line */
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /* Allow the menu links to drop to the next line */
+    }
+
+    /* Show the Hamburger Button */
+    .mobile-menu-toggle {
+        display: block;
+        background: none;
+        border: 2px solid #333; /* Change color to match your site */
+        font-size: 24px;
+        padding: 5px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    /* Hide the Navigation Links by default */
+    .nav-links, .menu-items {
+        display: none; /* Hidden! */
+        width: 100%;
+        text-align: center;
+        margin-top: 15px;
+        background-color: #f9f9f9; /* Light background for menu area */
+        border-top: 1px solid #ddd;
+    }
+
+    /* This class will be added by JavaScript when you click the button */
+    .nav-links.active, .menu-items.active {
+        display: flex !important;
+        flex-direction: column;
+    }
+    
+    /* Style the links inside the mobile menu */
+    .nav-links li, .menu-items a {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+        display: block;
+    }
+}
